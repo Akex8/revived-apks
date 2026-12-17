@@ -12,7 +12,7 @@
     .badge { display: inline-block; background: #2a2a38; color: #00d285; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
     h2 { margin: 0 0 8px 0; font-size: 1.4rem; }
     .desc { color: #b8b8c8; font-size: 0.95rem; line-height: 1.4; margin-bottom: 18px; }
-    .btn { display: block; text-align: center; padding: 13px; background: #ff2b54; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
+    .btn { display: block; text-align: center; padding: 13px; background: #ff2b54; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
     .btn.blue { background: #0077ff; }
     footer { margin-top: 50px; color: #666677; font-size: 0.85rem; }
   </style>
@@ -25,16 +25,22 @@
     <span class="badge">Original 2015 • v1.1.2 (Modifiziert)</span>
     <h2>musical.ly</h2>
     <p class="desc">Klassische musical.ly-Version von 2015, angepasst für moderne Geräte und eigene Server-Verbindungen.</p>
-    <a class="btn" href="https://github.com">musical.ly APK herunterladen (15,9 MB)</a>
+    <a class="btn" id="btn-m">musical.ly APK herunterladen (15,9 MB)</a>
   </div>
 
   <div class="card">
     <span class="badge">Original 2017 • Klassik-Build (Modifiziert)</span>
     <h2>Roblox (2017)</h2>
     <p class="desc">Originale 2017er-APK mit angepasster Kompatibilität für aktuelle Android-Systeme.</p>
-    <a class="btn blue" href="https://github.com">Roblox 2017 APK herunterladen (67,9 MB)</a>
+    <a class="btn blue" id="btn-r">Roblox 2017 APK herunterladen (67,9 MB)</a>
   </div>
 
   <footer>Modifizierte Original-APKs von Akex8</footer>
+
+  <script>
+    const base = 'https://github.com' + '/Akex8/Revived-APKs/releases/download/v1.0/';
+    document.getElementById('btn-m').href = base + 'musically-2015.apk.apk';
+    document.getElementById('btn-r').href = base + 'roblox-2017.apk.apk';
+  </script>
 </body>
 </html>
