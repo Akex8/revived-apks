@@ -3,39 +3,188 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revived APKs – Klassiker wiederbelebt</title>
+  <title>Revived APKs – Klassische Apps wiederbelebt</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0e0e12; color: #ffffff; text-align: center; padding: 40px 20px; margin: 0; }
-    h1 { font-size: 2.2rem; margin-bottom: 8px; }
-    p.sub { color: #a0a0b5; max-width: 520px; margin: 0 auto 40px auto; line-height: 1.5; }
-    .card { background: #1a1a22; max-width: 440px; margin: 20px auto; padding: 25px; border-radius: 16px; border: 1px solid #2d2d3a; text-align: left; }
-    .badge { display: inline-block; background: #2a2a38; color: #00d285; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
-    h2 { margin: 0 0 8px 0; font-size: 1.4rem; }
-    .desc { color: #b8b8c8; font-size: 0.95rem; line-height: 1.4; margin-bottom: 18px; }
-    .btn { display: block; text-align: center; padding: 13px; background: #ff2b54; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
-    .btn.blue { background: #0077ff; }
-    footer { margin-top: 50px; color: #666677; font-size: 0.85rem; }
+    :root {
+      --bg: #090a0f;
+      --surface: #12151e;
+      --surface-hover: #171b26;
+      --border: #232838;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --warn-bg: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #151b2b 0%, var(--bg) 55%);
+      color: var(--text);
+      margin: 0;
+      padding: 50px 20px;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 36px; }
+    .pill {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.12);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 2.5rem; margin: 0 0 12px 0; letter-spacing: -0.02em; }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+
+    .global-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 34px;
+      text-align: left;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .global-notice strong { color: var(--warn-text); display: block; font-size: 1.02rem; margin-bottom: 4px; }
+    .global-notice p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #363e54; background: var(--surface-hover); }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+    .tag {
+      background: #1e2433;
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .status {
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+    h2 { margin: 0 0 10px 0; font-size: 1.5rem; }
+    .desc { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px 0; }
+
+    .dev-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: #f8fafc;
+    }
+    .dev-box strong { color: var(--warn-text); display: block; margin-bottom: 3px; font-size: 0.95rem; }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      transition: opacity 0.2s ease;
+    }
+    .btn.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .btn:hover { opacity: 0.92; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
-  <h1>Revived APKs</h1>
-  <p class="sub">Originale Klassiker-Apps – modifiziert, damit sie heute wieder funktionieren.</p>
+  <div class="container">
+    <header>
+      <span class="pill">Modding &amp; Preservation Archiv</span>
+      <h1>Revived APKs</h1>
+      <p>Originale Klassiker-Apps, technisch angepasst und mit eigenen Server-Verbindungen versehen, damit sie heute wieder nutzbar sind.</p>
+    </header>
 
-  <div class="card">
-    <span class="badge">Original 2015 • v1.1.2 (Modifiziert)</span>
-    <h2>musical.ly</h2>
-    <p class="desc">Originale musical.ly-Version von 2015 – modifiziert für eigene Server-Verbindungen.</p>
-    <a class="btn" id="btn-m">musical.ly APK herunterladen (15,9 MB)</a>
+    <div class="global-notice">
+      <div style="font-size: 1.4rem;">⚠️</div>
+      <div>
+        <strong>Wichtiger Hinweis: Beide Projekte befinden sich noch im Aufbau!</strong>
+        <p>Diese APKs werden aktuell noch fertig gebaut und laufend verbessert. Bitte nicht wundern, wenn einzelne Funktionen noch fehlen, Menüs haken oder etwas noch nicht komplett richtig funktioniert – Updates folgen Schritt für Schritt.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="tag">Original 2015 • v1.1.2</span>
+            <span class="status">● In Entwicklung (Beta)</span>
+          </div>
+          <h2>musical.ly</h2>
+          <p class="desc">Originale musical.ly-APK aus dem Jahr 2015 – modifiziert für eigene Server-Verbindungen.</p>
+          <div class="dev-box">
+            <strong>Hinweis zum aktuellen Stand:</strong>
+            Die App wird derzeit noch fertig gebaut. Bitte nicht wundern, wenn einzelne Bereiche, Videos oder Funktionen noch nicht einwandfrei laufen.
+          </div>
+        </div>
+        <a class="btn" id="btn-m">musical.ly APK herunterladen (15,9 MB)</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="tag">Original 2017 • Klassik-Build</span>
+            <span class="status">● In Entwicklung (Beta)</span>
+          </div>
+          <h2>Roblox (2017)</h2>
+          <p class="desc">Originale Roblox-APK aus dem Jahr 2017 – modifiziert für eigene Server-Verbindungen.</p>
+          <div class="dev-box">
+            <strong>Hinweis zum aktuellen Stand:</strong>
+            Auch diese App befindet sich noch aktiv im Aufbau. Bitte nicht wundern, falls etwas noch nicht richtig funktioniert oder unfertig wirkt.
+          </div>
+        </div>
+        <a class="btn blue" id="btn-r">Roblox 2017 APK herunterladen (67,9 MB)</a>
+      </div>
+    </div>
+
+    <footer>
+      Revived APKs • Modifizierte Original-Builds von Akex8 • Alle Rechte an den Originalmarken liegen bei den jeweiligen Eigentümern.
+    </footer>
   </div>
-
-  <div class="card">
-    <span class="badge">Original 2017 • Klassik-Build (Modifiziert)</span>
-    <h2>Roblox (2017)</h2>
-    <p class="desc">Originale Roblox-Version von 2017 – modifiziert für eigene Server-Verbindungen.</p>
-    <a class="btn blue" id="btn-r">Roblox 2017 APK herunterladen (67,9 MB)</a>
-  </div>
-
-  <footer>Modifizierte Original-APKs von Akex8</footer>
 
   <script>
     const base = 'https://github.com' + '/Akex8/Revived-APKs/releases/download/v1.0/';
